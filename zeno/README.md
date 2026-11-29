@@ -1,8 +1,29 @@
-# Welcome to your Expo app 👋
+# Zeno
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+"Stack Overflow for embedded systems": a mobile community platform where makers and hobbyists share embedded-systems projects, and the app helps them work out what to build from the parts they already own.
 
-## Get started
+> Status: early stage. The app is still the Expo starter template. Everything under **Features** and **Planned tech stack** is the plan, not what is built yet.
+
+## Features
+
+1. **Project Q&A and community feed.** Users post projects (write-ups, questions, discussions). Others comment and answer. Structure is similar to Stack Overflow: posts, tags, votes and comments.
+2. **Component extraction from posts.** When a project is posted, the system identifies the components used (e.g. ESP32, DHT22 sensor, Arduino Uno) and tags the post with them. Projects become searchable and filterable by component, not just by title or keyword.
+3. **Photo-based component recognition and project suggestions.** The user photographs the parts they have (resistors, microcontrollers, sensor modules, etc.). The app identifies what is in the photo, then suggests existing projects or ideas that use that set of components.
+
+## Target platform
+
+Mobile, publishing to Google Play first. Apple App Store possibly later, from the same codebase.
+
+## Planned tech stack
+
+| Area | Plan |
+| --- | --- |
+| Mobile client | React Native with TypeScript, using Expo and Expo Router. Cross-platform so iOS can follow later. |
+| Backend | Likely Laravel + SQL. May change depending on how the recognition pipeline is built. |
+| Component recognition (photos) | Cloud inference for the MVP: the app sends the photo to the backend, which runs a vision model or calls an LLM/vision API and returns the identified components. On-device inference (e.g. TensorFlow Lite) is a possible later optimization. |
+| Component extraction (text) | LLM-based extraction from free-text project descriptions, so users don't have to fill in rigid structured fields. |
+
+## Getting started
 
 1. Install dependencies
 
@@ -16,41 +37,20 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+   The output lists ways to open the app: a [development build](https://docs.expo.dev/develop/development-builds/introduction/), the [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/), the [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/), or [Expo Go](https://expo.dev/go).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Routes live in `src/app/` (file-based routing with [Expo Router](https://docs.expo.dev/router/introduction)). Keep components, hooks and utilities outside that folder.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Scripts
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Command | What it does |
+| --- | --- |
+| `npm start` | Start the dev server |
+| `npm run android` / `npm run ios` / `npm run web` | Start the dev server and open on that platform |
+| `npm run lint` | Lint (`expo lint`) |
+| `npx tsc --noEmit` | Typecheck |
 
 ## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Expo documentation](https://docs.expo.dev/)
+- [Expo Router](https://docs.expo.dev/router/introduction)
