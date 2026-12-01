@@ -7,20 +7,33 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// GitHub Primer palette (light + dark).
 export const Colors = {
   light: {
-    text: '#000000',
+    text: '#1f2328',
     background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    backgroundElement: '#f6f8fa',
+    backgroundSelected: '#eaeef2',
+    textSecondary: '#656d76',
+    border: '#d0d7de',
+    accent: '#0969da',
+    accentSubtle: '#ddf4ff',
+    success: '#1a7f37',
+    purple: '#8250df',
+    danger: '#cf222e',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#e6edf3',
+    background: '#0d1117',
+    backgroundElement: '#161b22',
+    backgroundSelected: '#21262d',
+    textSecondary: '#7d8590',
+    border: '#30363d',
+    accent: '#2f81f7',
+    accentSubtle: '#388bfd26',
+    success: '#3fb950',
+    purple: '#a371f7',
+    danger: '#f85149',
   },
 } as const;
 
