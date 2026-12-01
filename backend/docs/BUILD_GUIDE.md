@@ -14,6 +14,7 @@ Run every command from `backend/`. Run the tests with `php artisan test`.
 | Controllers | `app/Http/Controllers/Api/{Auth,Post,Answer,Vote,Component,Scan,Me}Controller.php` |
 | Resources | `app/Http/Resources/{Post,Answer,Component,User}Resource.php` |
 | Form requests | `app/Http/Requests/{StorePost,StoreAnswer,Vote,Scan}Request.php` |
+| Training photos | `app/Models/TrainingSample.php`, `Api/TrainingSampleController.php`, `StoreTrainingSampleRequest.php`, `app/Console/Commands/ExportTrainingSamples.php`, migration `create_training_samples_table`, `tests/Feature/TrainingSampleTest.php` |
 | Other | `app/Jobs/ExtractComponentsJob.php`, `app/Services/ComponentExtractor.php`, `app/Policies/PostPolicy.php`, `database/seeders/{Component,Demo}Seeder.php` |
 | Tests | `tests/Feature/{Auth,Post,Answer,Vote,Scan}Test.php`, `tests/Unit/ComponentExtractorTest.php` |
 | Packages | `laravel/sanctum` (API tokens), `league/flysystem-aws-s3-v3` (S3/R2 storage) |
@@ -259,3 +260,25 @@ In `zeno/`:
 5. Set `APP_ENV=production`, `APP_DEBUG=false`, `php artisan config:cache`, `route:cache`.
 
 **Done when:** the app on your phone works over the tunnel URL and a restore from a backup succeeds on a second machine.
+
+---
+
+## Part 14. Collecting training photos
+
+The app lets a user opt in to send a photo with the parts they ticked (`zeno/src/ml/training-samples.ts`). This part receives them. Do it after parts 3 (auth) and 10 (storage). Background and rules are in `../ml/README.md`.
+
+```
+POST   /api/training-samples      (auth) multipart: image, parts[]  -> 201
+GET    /api/me/training-samples   (auth)                            -> the user's own samples
+DELETE /api/training-samples/{id} (auth, owner only)                -> 204
+```
+
+1. Migration: `user_id` FK (cascade on delete), `path` string, `parts` json, `reviewed` boolean default false, timestamps. Cast `parts` to `array` in the model.
+2. `StoreTrainingSampleRequest`: `image` must be an image (`jpg,jpeg,png,webp`), max 1024 KB. `parts` is an array of 1 to 10 items, and each must exist in `components.name` (`Rule::exists('components', 'name')`).
+3. `TrainingSampleController@store`: save the file on a **private** disk, never `public`. Add a `private` disk in `config/filesystems.php` rooted at `storage/app/private`, so these files are never served by URL. Store the path and the parts.
+4. Limit abuse: `throttle:20,60` (20 per hour) and a cap of, say, 200 samples per user.
+5. `destroy` deletes the file and the row. `ComponentExtractor` is not involved here.
+6. `php artisan samples:export {--reviewed}`: copy the images to `storage/app/dataset/images/<id>.jpg` and write `labels.csv` with `id,parts` (parts joined with `|`). Only export `reviewed = true` rows by default. Reviewing means you look at the photo and mark it good or delete it. A simple way to start is `php artisan tinker` and `TrainingSample::find(...)->update(['reviewed' => true])`; build a small admin page later if there are many.
+7. Add `ml/classes.txt` consistency: the export should fail if a sample contains a part that is not in `components`.
+
+**Done when:** `TrainingSampleTest` checks an upload succeeds and stores a private file, an unknown part name is rejected (422), an oversized file is rejected, a user cannot delete another user's sample (403), and the export command writes a matching `labels.csv`. Then set `EXPO_PUBLIC_API_URL` in the app and send a photo from the Scan screen.

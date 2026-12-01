@@ -1,0 +1,16 @@
+ESP32
+ESP8266
+Arduino Uno
+Arduino Nano
+Raspberry Pi Pico
+DHT22
+DHT11
+BME280
+HC-SR04
+SG90 Servo
+MPU6050
+OLED SSD1306
+NeoPixel
+L298N
+Relay
+10k Resistor
