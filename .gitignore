@@ -1,0 +1,9 @@
+# AI tool config (kept locally, not committed)
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Secrets
+.env
+.env.*
+!.env.example

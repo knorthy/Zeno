@@ -13,7 +13,7 @@ export function PostCard({ post }: { post: Post }) {
 
   return (
     <Link href={{ pathname: '/post/[id]', params: { id: post.id } }} asChild>
-      <Pressable style={[styles.row, { borderColor: theme.border }]} accessibilityRole="link">
+      <Pressable style={StyleSheet.flatten([styles.row, { borderColor: theme.border }])} accessibilityRole="link">
         <View style={[styles.dot, { backgroundColor: post.solved ? theme.purple : theme.success }]} />
         <View style={styles.body}>
           <ThemedText style={styles.title}>{post.title}</ThemedText>
